@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vueltoloco | Ropa desde Monteverde</title><meta name="description" content="Vueltoloco: ropa desde Monteverde, Costa Rica. Hoodies, camisetas y jeans con envíos a todo el país."><meta name="claude:search" content="Tienda en línea de Vueltoloco, marca de ropa de Monteverde. Se ven prendas, se arman outfits al azar y se prepara un pedido.">
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/style.css">
+</head><body data-tono="inicio">
+<div class="cinta" aria-hidden="true"><div><span>Envíos a todo el país ✺ Hecho desde Monteverde ✺ Elevamos calidad a tu estilo ✺ </span><span>Envíos a todo el país ✺ Hecho desde Monteverde ✺ Elevamos calidad a tu estilo ✺ </span><span>Envíos a todo el país ✺ Hecho desde Monteverde ✺ Elevamos calidad a tu estilo ✺ </span><span>Envíos a todo el país ✺ Hecho desde Monteverde ✺ Elevamos calidad a tu estilo ✺ </span></div></div>
+<header>
+  <a href="#" class="marca"><img src="static/img/logo.jpg" alt="" id="sol"><img class="letras" src="static/letras.png" alt="Vueltoloco"></a>
+  <nav class="menu"><a href="#solcito">El solcito</a><a href="#loco">Outfit</a><a href="#tienda">Tienda</a><a href="#pasos">Cómo pedir</a><a href="#envios">Envíos</a><a href="#tiendas">Tiendas</a><a href="#contacto">Contacto</a></nav>
+  <button id="abrirBolsa">Mi bolsa (<span id="cuenta">0</span>)</button>
+</header>
+
+<section class="hero" data-tono="inicio">
+  <div><span class="ceja">Monteverde, Costa Rica · desde 2024</span><h1><img class="letras" src="static/letras.png" alt="Vuelto Loco"></h1>
+  <p>Ropa desde Monteverde. Elevamos calidad a tu estilo.</p>
+  <a class="boton" href="#tienda">Ver la ropa</a></div>
+  <div id="mesa"></div>
+  <small>Arrastrá las prendas</small>
+</section>
+
+<section id="solcito" data-tono="solcito">
+  <div class="marco"><video id="vid" src="static/solcito.mp4" poster="static/poster.jpg" muted loop playsinline controls preload="metadata"></video></div>
+  <div><h2>¿Por qué el solcito?</h2><p>Nuestra historia, desde los atardeceres de Monteverde.</p><button id="sonido">Activar sonido</button></div>
+</section>
+
+<section id="loco" data-tono="outfit">
+  <h2>Volvete loco</h2>
+  <p>Girá el sol y te armamos un outfit: una prenda y el pantalón.</p>
+  <button id="girar" aria-label="Armar un outfit al azar"><img src="static/img/logo.jpg" alt=""></button>
+  <div id="outfit" aria-live="polite"></div>
+  <button id="llevar" hidden>Agregar el outfit a mi bolsa (talla M)</button>
+</section>
+
+<main id="tienda" data-tono="tienda">
+  <h2>La ropa</h2>
+  <nav id="filtros">
+    <button class="activo" data-c="Todo">Todo</button>
+    {% for c in categorias %}<button data-c="{{c}}">{{c}}</button>{% endfor %}
+    <button data-c="fav">Mis favoritos</button>
+  </nav>
+  <input id="buscar" type="search" placeholder="Buscar: hoodie, camisa, vino…" aria-label="Buscar">
+  <div id="rejilla"></div>
+  <p id="vacio" hidden>No hay prendas aquí todavía. Probá otra categoría o marcá un favorito.</p>
+</main>
+
+<section id="regalo" data-tono="tienda" aria-label="Detalles de tu pedido">
+  <div class="aviso2"><img class="logo2" src="static/img/logo.jpg" alt=""><p><b>Primera compra</b>En tu primera compra por el sitio web te regalamos una bolsa de stickers.</p></div>
+  <div class="hoja" id="hoja">
+    <h2>Stickers Vueltoloco</h2>
+    <p class="pista">Agarralos, movelos y pegalos donde quieras. <button type="button" id="barajar">Barajar</button></p>
+    <img class="sticker" src="static/stickers/s1.webp" alt="Sticker de flor sonriente con el pulgar arriba" draggable="false" tabindex="0">
+    <img class="sticker" src="static/stickers/s2.webp" alt="Sticker de un solcito caminando y silbando" draggable="false" tabindex="0">
+    <img class="sticker" src="static/stickers/s3.webp" alt="Sticker de un sol con la frase No worries about a thing" draggable="false" tabindex="0">
+    <img class="sticker" src="static/stickers/s4.webp" alt="Sticker de flor caminando y tirando un beso" draggable="false" tabindex="0">
+    <p class="listo" id="listo" hidden>Pack completo. Así te llega en tu primera compra.</p>
+  </div>
+</section>
+<section id="pasos" data-tono="pasos"><h2>Cómo pedir</h2><ol>
+  <li><b>Escogé</b>Tocá una prenda y elegí tu talla.</li>
+  <li><b>Enviá</b>Mandanos el pedido por mensaje y confirmamos precio y disponibilidad.</li>
+  <li><b>Recibí</b>Te llega por entrega personal o por Correos de Costa Rica.</li></ol></section>
+<section id="envios" data-tono="pasos"><h2>Envíos</h2>
+  <p class="sub">Llegamos a todo el país. Así funciona según dónde estés.</p>
+  <div class="tarjetas">
+    <article><h3>Local</h3><b class="gratis">Gratis</b><p>Entrega personal en nuestra zona local (Monteverde). Coordinamos por mensaje el lugar y la hora, y pagás al recibir.</p></article>
+    <article><h3>GAM y alrededores</h3><b>Según el peso</b><p>El precio del envío depende del peso del paquete. Te confirmamos el monto por mensaje antes de despachar.</p></article>
+    <article><h3>Resto del país</h3><b>Correos de Costa Rica</b><p>Despachamos por Correos de Costa Rica a cualquier provincia. El costo depende del peso del paquete y te lo confirmamos antes de enviar.</p></article>
+  </div>
+  <ol class="detalle"><li>Armás tu bolsa y tocás “Enviar pedido”.</li><li>Te escribimos por WhatsApp para confirmar prendas, tallas y la zona de entrega.</li><li>Te decimos el costo del envío (gratis si es entrega personal local).</li><li>Una vez confirmado el pago, preparamos y despachamos tu pedido.</li></ol>
+  <div class="aviso2 centrado"><div class="punto2 verde" aria-hidden="true"></div><p><b>Bolsas biodegradables</b>Nuestras bolsas son biodegradables, para cuidar mejor la biodiversidad del planeta.</p></div>
+</section>
+<section id="tiendas" data-tono="pasos"><h2>Tiendas con stock</h2>
+  <p class="sub">Prendas disponibles en tiendas físicas.</p>
+  <div class="tarjetas" id="listaTiendas"><article class="pronto"><h3>Próximamente</h3><p>Pronto vas a ver aquí cada tienda, su ubicación y las prendas que tiene disponibles.</p></article></div>
+</section>
+<footer id="contacto" data-tono="contacto">
+  <h2>Vueltoloco</h2>
+  <p>Entregas personales gratis en la zona local y envíos a todo el país por Correos de Costa Rica.</p>
+  <div class="redes"><a href="https://www.instagram.com/vueltolocoo?hvrq=bGgyMzQzbGN4M2Vr" target="_blank" rel="noopener">Instagram @vueltolocoo</a>
+  <a href="https://www.tiktok.com/@vueltolocoo?_r=1&_t=ZS-9CD8mgiGHif" target="_blank" rel="noopener">TikTok @vueltolocoo</a></div>
+  <a href="mailto:vueltolocooo@gmail.com">vueltolocooo@gmail.com</a>
+</footer>
+
+<dialog id="ficha"><button class="cerrar">Cerrar</button><img id="fFoto" alt="">
+  <div id="vistas"></div><div id="colores" class="colores"></div>
+  <h3 id="fNombre"></h3><p id="fPrecio"></p>
+  <div id="tallas"></div><button class="boton" id="agregar">Agregar a la bolsa</button></dialog>
+
+<dialog id="bolsa"><button class="cerrar">Cerrar</button><h3>Mi bolsa</h3>
+  <ul id="lista"></ul><button class="boton" id="pedir">Enviar pedido</button><p id="aviso"></p></dialog>
+
+<script>const PRODUCTOS={{ productos|tojson }}, WHATSAPP={{ whatsapp|tojson }};</script>
+<script src="static/app.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+CÓMO ABRIR EL SITIO
+1. Instalá Python.
+2. En esta carpeta: pip install -r requirements.txt
+3. python app.py
+4. Abrí http://127.0.0.1:5000
+
+Precios y WhatsApp se cambian al inicio de app.py.
