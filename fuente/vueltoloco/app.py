@@ -35,6 +35,7 @@ CATALOGO = [
     ("norisk", "Camiseta No risk, no story", "Camisetas", 2, 13850, 14500),
     ("quetzal", "Camiseta Quetzal Monteverde Cloud forest", "Camisetas", 2, 13250, 14500),
     ("jeans", "Jeans Blessed", "Jeans", 1, 21000, None),
+    ("cruces", "Jeans Cruces", "Jeans", 3, 21000, None),
 ]
 
 # Prendas con varios colores: id principal -> [(foto, nombre del color, color del círculo, cantidad de fotos, precio, precio anterior)]
