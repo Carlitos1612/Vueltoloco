@@ -5,11 +5,12 @@ const colones = n => "₡" + n.toLocaleString("de-DE");
 const precio = (p, c = p.colores?.[0] || p) => c.precio ? colones(c.precio) + (c.antes ? ` <s>${colones(c.antes)}</s>` : "") : "Precio por mensaje";
 const leer = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const col = (p, i = 0) => p.colores?.[i] || { id: p.id, nombre: "", fotos: p.fotos };
+const col = (p, i = 0) => p.colores?.[i] || { id: p.id, nombre: "", fotos: p.fotos, precio: p.precio, antes: p.antes };
 const nom = x => porId(x.id).nombre + (x.color ? " " + x.color : "");
 const puntos = (p, sel = 0) => p.colores ? `<div class="colores">${p.colores.map((c, i) => `<button class="punto ${i === sel ? "sel" : ""}" data-c="${i}" style="--c:${c.hex}" aria-label="${c.nombre}" title="${c.nombre}"></button>`).join("")}</div>` : "";
 const porId = id => PRODUCTOS.find(p => p.id === id);
-let favs = leer("favs").filter(porId), bolsa = leer("bolsa").filter(x => porId(x.id)), cat = "Todo", actual, talla = "M", color = 0;
+// La bolsa viene de localStorage (editable por cualquiera en su navegador): se valida antes de pintarla.
+let favs = leer("favs").filter(porId), bolsa = leer("bolsa").filter(x => x && porId(x.id) && ["S", "M", "L", "XL"].includes(x.talla)).map(x => ({ id: x.id, talla: x.talla, color: String(x.color || "").replace(/[^\p{L}\p{N} ]/gu, "").slice(0, 30) })), cat = "Todo", actual, talla = "M", color = 0;
 
 function pintar() {
   const q = $("#buscar").value.toLowerCase();
