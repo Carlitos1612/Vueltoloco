@@ -34,6 +34,17 @@
   <button id="llevar" hidden>Agregar el outfit a mi bolsa (talla M)</button>
 </section>
 
+<section id="nuevo" data-tono="nuevo" aria-labelledby="nuevoT">
+  <button type="button" id="nuevoFoto" aria-label="Ver camiseta Flor"><img alt="Camiseta Flor negra, vista de frente y de espalda"></button>
+  <div class="nuevoTxt">
+    <p class="etiqueta">Nuevo lanzamiento</p>
+    <h2 id="nuevoT">Flor</h2>
+    <p>Camiseta negra con un corazón de flores en el pecho y una calavera florecida en la espalda.</p>
+    <p class="nuevoPrecio" id="nuevoPrecio"></p>
+    <button type="button" class="boton" id="nuevoVer">Ver camiseta</button>
+  </div>
+</section>
+
 <main id="tienda" data-tono="tienda">
   <h2>La ropa</h2>
   <nav id="filtros">
@@ -86,7 +97,7 @@
 
 <dialog id="ficha"><button class="cerrar">Cerrar</button><img id="fFoto" alt="">
   <div id="vistas"></div><div id="colores" class="colores"></div>
-  <h3 id="fNombre"></h3><p id="fPrecio"></p><p id="fNota"></p>
+  <h3 id="fNombre"></h3><p id="fTop" hidden></p><p id="fPrecio"></p><p id="fNota"></p>
   <div id="tallas"></div><button class="boton" id="agregar">Agregar a la bolsa</button></dialog>
 
 <dialog id="bolsa"><button class="cerrar">Cerrar</button><h3>Mi bolsa</h3>

@@ -34,6 +34,7 @@ CATALOGO = [
     ("since", "Camisa negra Since 2024", "Camisas", 2, 13250, 14500),
     ("norisk", "Camiseta No risk, no story", "Camisetas", 2, 13850, 14500),
     ("quetzal", "Camiseta Quetzal Monteverde Cloud forest", "Camisetas", 2, 13250, 14500),
+    ("flor", "Camiseta Flor", "Camisetas", 2, 14250, None),
     ("jeans", "Jeans Blessed", "Jeans", 1, 21000, None),
     ("cruces", "Jeans Cruces", "Jeans", 3, 21000, None),
 ]
@@ -48,12 +49,13 @@ COLORES = {
 
 
 # Detalle que se muestra en la ficha del producto
+TOP = {"create", "iceroll", "icaro", "negro"}  # prendas con la insignia Más vendido
 NOTAS = {"mininegra": "Vueltoloco bordado al frente."}
 
 
 @app.route("/")
 def inicio():
-    productos = [{"id": i, "nombre": n, "cat": c, "fotos": f, "precio": p, "antes": a, "nota": NOTAS.get(i, ""),
+    productos = [{"id": i, "nombre": n, "cat": c, "fotos": f, "precio": p, "antes": a, "nota": NOTAS.get(i, ""), "top": i in TOP,
                   "colores": [{"id": c[0], "nombre": c[1], "hex": c[2], "fotos": c[3], "precio": c[4] if len(c) > 4 else p, "antes": c[5] if len(c) > 5 else a}
                              for c in COLORES.get(i, [])] or None}
                  for i, n, c, f, p, a in CATALOGO]
