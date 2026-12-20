@@ -47,9 +47,13 @@ COLORES = {
 }
 
 
+# Detalle que se muestra en la ficha del producto
+NOTAS = {"mininegra": "Vueltoloco bordado al frente."}
+
+
 @app.route("/")
 def inicio():
-    productos = [{"id": i, "nombre": n, "cat": c, "fotos": f, "precio": p, "antes": a,
+    productos = [{"id": i, "nombre": n, "cat": c, "fotos": f, "precio": p, "antes": a, "nota": NOTAS.get(i, ""),
                   "colores": [{"id": c[0], "nombre": c[1], "hex": c[2], "fotos": c[3], "precio": c[4] if len(c) > 4 else p, "antes": c[5] if len(c) > 5 else a}
                              for c in COLORES.get(i, [])] or None}
                  for i, n, c, f, p, a in CATALOGO]

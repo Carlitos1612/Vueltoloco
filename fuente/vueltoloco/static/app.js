@@ -28,7 +28,7 @@ function abrir(id, ci = 0) {
   actual = porId(id); color = ci;
   const c = col(actual, ci);
   $("#fFoto").src = foto(c.id); $("#fNombre").textContent = actual.nombre + (c.nombre ? " " + c.nombre.toLowerCase() : "");
-  $("#fPrecio").innerHTML = precio(actual, c);
+  $("#fPrecio").innerHTML = precio(actual, c); $("#fNota").textContent = actual.nota; $("#fNota").hidden = !actual.nota;
   $("#colores").innerHTML = puntos(actual, ci);
   $("#vistas").innerHTML = Array.from({ length: c.fotos }, (_, i) => `<img src="${foto(c.id, i + 1)}" alt="Vista ${i + 1}" tabindex="0">`).join("");
   $("#tallas").innerHTML = ["S", "M", "L", "XL"].map(t => `<button class="${t === talla ? "activo" : ""}">${t}</button>`).join("");
