@@ -1,5 +1,7 @@
 const $ = s => document.querySelector(s);
 const foto = (id, n = 1) => `static/img/${id}-${n}.jpg`;
+const ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.7 7.2.7-5.4 4.8 1.6 7.1L12 17.4l-6.4 3.7 1.6-7.1L1.800 9.2l7.200-.7z"/></svg>';
+const MAS_VENDIDO = `<span class="mv">${ESTRELLA}Más vendido</span>`;
 const recorte = (id, n = 1) => `static/sin-fondo/${id}-${n}.webp`;
 const colones = n => "₡" + n.toLocaleString("de-DE");
 const precio = (p, c = p.colores?.[0] || p) => c.precio ? colones(c.precio) + (c.antes ? ` <s>${colones(c.antes)}</s>` : "") : "Precio por mensaje";
@@ -20,7 +22,7 @@ function pintar() {
   $("#rejilla").innerHTML = ver.map(p => `<article data-id="${p.id}">
     <img src="${foto(p.id)}" alt="${p.nombre}" tabindex="0" loading="lazy">
     <button class="fav ${favs.includes(p.id) ? "si" : ""}" aria-label="Favorito">★</button>
-    <p>${p.nombre}<br><small>${precio(p)}</small></p>${puntos(p)}</article>`).join("");
+    ${p.top ? MAS_VENDIDO : ""}<p>${p.nombre}<br><small>${precio(p)}</small></p>${puntos(p)}</article>`).join("");
   $("#vacio").hidden = ver.length > 0;
 }
 
@@ -29,6 +31,7 @@ function abrir(id, ci = 0) {
   const c = col(actual, ci);
   $("#fFoto").src = foto(c.id); $("#fNombre").textContent = actual.nombre + (c.nombre ? " " + c.nombre.toLowerCase() : "");
   $("#fPrecio").innerHTML = precio(actual, c); $("#fNota").textContent = actual.nota; $("#fNota").hidden = !actual.nota;
+  $("#fTop").innerHTML = actual.top ? MAS_VENDIDO : ""; $("#fTop").hidden = !actual.top;
   $("#colores").innerHTML = puntos(actual, ci);
   $("#vistas").innerHTML = Array.from({ length: c.fotos }, (_, i) => `<img src="${foto(c.id, i + 1)}" alt="Vista ${i + 1}" tabindex="0">`).join("");
   $("#tallas").innerHTML = ["S", "M", "L", "XL"].map(t => `<button class="${t === talla ? "activo" : ""}">${t}</button>`).join("");
@@ -189,4 +192,16 @@ new IntersectionObserver(([e]) => e.isIntersecting ? vid.play().catch(() => {}) 
   const iniciar = () => repartir(false);
   st.every(i => i.complete) ? iniciar() : Promise.all(st.map(i => i.decode().catch(() => {}))).then(iniciar);
   let ancho = hoja.clientWidth; new ResizeObserver(() => { if (hoja.clientWidth !== ancho) { ancho = hoja.clientWidth; repartir(false); } }).observe(hoja);
+})();
+
+// Nuevo lanzamiento: alterna frente y espalda de la camiseta destacada
+(() => {
+  const p = porId("flor"), sec = document.getElementById("nuevo"); if (!p) { sec && sec.remove(); return; }
+  const img = document.querySelector("#nuevoFoto img"); let v = 1;
+  const poner = () => { img.src = foto(p.id, v); };
+  document.getElementById("nuevoPrecio").innerHTML = precio(p);
+  poner();
+  document.getElementById("nuevoFoto").onclick = () => { v = v === 1 ? 2 : 1; poner(); };
+  document.getElementById("nuevoVer").onclick = () => abrir(p.id);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { v = v === 1 ? 2 : 1; poner(); }, 3200);
 })();
