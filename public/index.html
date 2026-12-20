@@ -380,7 +380,7 @@ addEventListener("scroll", () => $("#sol").style.transform = `rotate(${scrollY /
 
 // Prendas arrastrables de la portada
 let z = 1;
-[["iceroll", 2, 6], ["lovers", 34, 0], ["hibisco", 64, 12], ["vino", 16, 44], ["miniblanca", 50, 40]].forEach(([id, x, y], i) => {
+[["iceroll", 2, 6], ["lovers", 34, 0], ["hibisco", 64, 12], ["vino", 16, 44], ["flor", 50, 40]].forEach(([id, x, y], i) => {
   const im = new Image();
   im.src = foto(id); im.alt = (porId(id) || porId("negro")).nombre; im.draggable = false;
   Object.assign(im.style, { left: x + "%", top: y + "%", rotate: (i % 2 ? 6 : -7) + "deg" });
