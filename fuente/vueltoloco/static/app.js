@@ -125,7 +125,7 @@ addEventListener("scroll", () => $("#sol").style.transform = `rotate(${scrollY /
 
 // Prendas arrastrables de la portada
 let z = 1;
-[["iceroll", 2, 6], ["lovers", 34, 0], ["hibisco", 64, 12], ["vino", 16, 44], ["flor", 50, 40]].forEach(([id, x, y], i) => {
+[["iceroll", 2, 6], ["lovers", 34, 0], ["shine", 55, 6], ["vino", 16, 44], ["flor", 50, 40]].forEach(([id, x, y], i) => {
   const im = new Image();
   im.src = foto(id); im.alt = (porId(id) || porId("negro")).nombre; im.draggable = false;
   Object.assign(im.style, { left: x + "%", top: y + "%", rotate: (i % 2 ? 6 : -7) + "deg" });
@@ -194,9 +194,9 @@ new IntersectionObserver(([e]) => e.isIntersecting ? vid.play().catch(() => {}) 
   let ancho = hoja.clientWidth; new ResizeObserver(() => { if (hoja.clientWidth !== ancho) { ancho = hoja.clientWidth; repartir(false); } }).observe(hoja);
 })();
 
-// Nuevo lanzamiento: alterna frente y espalda de la camiseta destacada
+// Nuevo lanzamiento: alterna frente y espalda de la prenda destacada
 (() => {
-  const p = porId("flor"), sec = document.getElementById("nuevo"); if (!p) { sec && sec.remove(); return; }
+  const p = porId("shine"), sec = document.getElementById("nuevo"); if (!p) { sec && sec.remove(); return; }
   const img = document.querySelector("#nuevoFoto img"); let v = 1;
   const poner = () => { img.src = foto(p.id, v); };
   document.getElementById("nuevoPrecio").innerHTML = precio(p);

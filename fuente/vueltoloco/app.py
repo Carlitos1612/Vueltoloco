@@ -35,6 +35,7 @@ CATALOGO = [
     ("norisk", "Camiseta No risk, no story", "Camisetas", 2, 13850, 14500),
     ("quetzal", "Camiseta Quetzal Monteverde Cloud forest", "Camisetas", 2, 13250, 14500),
     ("flor", "Camiseta Mente Flor", "Camisetas", 2, 14250, None),
+    ("shine", "Shine Baggy Jeans", "Jeans", 2, 23250, None),
     ("jeans", "Jeans Blessed", "Jeans", 1, 21000, None),
     ("cruces", "Jeans Cruces", "Jeans", 3, 21000, None),
 ]
@@ -50,7 +51,8 @@ COLORES = {
 
 # Detalle que se muestra en la ficha del producto
 TOP = {"create", "iceroll", "icaro", "negro", "trust"}  # prendas con la insignia Más vendido
-NOTAS = {"mininegra": "Vueltoloco bordado al frente."}
+NOTAS = {"mininegra": "Vueltoloco bordado al frente.",
+         "shine": "Shine Baggy combina un denim negro lavado con delicados detalles de pedrería distribuidos por toda la prenda, creando un efecto único que aporta brillo y personalidad en tus outfit."}
 
 
 @app.route("/")
