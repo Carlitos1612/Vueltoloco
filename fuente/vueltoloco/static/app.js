@@ -125,7 +125,7 @@ addEventListener("scroll", () => $("#sol").style.transform = `rotate(${scrollY /
 
 // Prendas arrastrables de la portada
 let z = 1;
-[["iceroll", 2, 6], ["lovers", 34, 0], ["shine", 55, 6], ["vino", 16, 44], ["flor", 50, 40]].forEach(([id, x, y], i) => {
+[["iceroll", 2, 6], ["eclipse", 28, 0], ["shine", 58, 8], ["vino", 16, 44], ["flor", 50, 40]].forEach(([id, x, y], i) => {
   const im = new Image();
   im.src = foto(id); im.alt = (porId(id) || porId("negro")).nombre; im.draggable = false;
   Object.assign(im.style, { left: x + "%", top: y + "%", rotate: (i % 2 ? 6 : -7) + "deg" });
@@ -194,14 +194,23 @@ new IntersectionObserver(([e]) => e.isIntersecting ? vid.play().catch(() => {}) 
   let ancho = hoja.clientWidth; new ResizeObserver(() => { if (hoja.clientWidth !== ancho) { ancho = hoja.clientWidth; repartir(false); } }).observe(hoja);
 })();
 
-// Nuevo lanzamiento: alterna frente y espalda de la prenda destacada
+// Nuevo lanzamiento: cada prenda alterna frente y espalda; se toca para ver la ficha
 (() => {
-  const p = porId("shine"), sec = document.getElementById("nuevo"); if (!p) { sec && sec.remove(); return; }
-  const img = document.querySelector("#nuevoFoto img"); let v = 1;
-  const poner = () => { img.src = foto(p.id, v); };
-  document.getElementById("nuevoPrecio").innerHTML = precio(p);
-  poner();
-  document.getElementById("nuevoFoto").onclick = () => { v = v === 1 ? 2 : 1; poner(); };
-  document.getElementById("nuevoVer").onclick = () => abrir(p.id);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { v = v === 1 ? 2 : 1; poner(); }, 3200);
+  const sec = document.getElementById("nuevo"), lista = document.getElementById("nuevoLista");
+  const ps = ["eclipse", "shine"].map(porId).filter(Boolean);
+  if (!ps.length) { sec.remove(); return; }
+  const lento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ps.forEach(p => {
+    const d = document.createElement("div"); d.className = "nuevoItem";
+    d.innerHTML = `<button type="button" class="nuevoFoto" aria-label="Ver ${p.nombre}"><img alt=""></button>
+      <h3></h3><p class="nuevoNota"></p><p class="nuevoPrecio">${precio(p)}</p><button type="button" class="boton">Ver ficha</button>`;
+    d.querySelector("h3").textContent = p.nombre; d.querySelector(".nuevoNota").textContent = p.nota || "";
+    const img = d.querySelector("img"); let v = 1;
+    const poner = () => { img.src = foto(p.id, v); img.alt = p.nombre + (v === 1 ? ", vista de frente" : ", vista de espalda"); };
+    const girar = () => { v = v === 1 ? 2 : 1; poner(); };
+    poner();
+    d.querySelector(".nuevoFoto").onclick = girar; d.querySelector(".boton").onclick = () => abrir(p.id);
+    if (!lento) setInterval(girar, 3200);
+    lista.append(d);
+  });
 })();
