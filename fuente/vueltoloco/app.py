@@ -15,7 +15,6 @@ CATALOGO = [
     ("letras", "Hoodie blanco Vuelto Loco", "Hoodies", 1, 23500, None),
     ("icaro", "Camiseta Sun & Icarus celeste", "Camisetas", 2, 13500, 14600),
     ("cupido", "Camiseta Cupido", "Camisetas", 1, 13250, 14500),
-    ("ojo", "Camiseta Ojo Alado", "Camisetas", 1, 13250, 14500),
     ("dientes", "Camiseta Trust the Process", "Camisetas", 2, 13250, 14500),
     ("wordmark", "Broken Smile tee", "Camisetas", 2, 12450, 13900),
     ("ojocromo", "Camiseta The Eye Never Blinks", "Camisetas", 2, 13250, 14500),
