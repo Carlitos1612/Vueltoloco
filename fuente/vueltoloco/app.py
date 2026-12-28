@@ -36,6 +36,7 @@ CATALOGO = [
     ("quetzal", "Camiseta Quetzal Monteverde Cloud forest", "Camisetas", 2, 13250, 14500),
     ("flor", "Camiseta Mente Flor", "Camisetas", 2, 14250, None),
     ("shine", "Shine Baggy Jeans", "Jeans", 2, 23250, None),
+    ("eclipse", "Eclipse Hoodie", "Hoodies", 3, 23850, None),
     ("jeans", "Jeans Blessed", "Jeans", 1, 21000, None),
     ("cruces", "Jeans Cruces", "Jeans", 3, 21000, None),
 ]
